@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Editorial Technical Palette — Warm Paper Light / Ink-Slate Dark */
+  --surface: light-dark(#faf8f4, #0d121a);
+  --surface-elevated: light-dark(#ffffff, #131b27);
+  --surface-subtle: light-dark(#f1ede5, #182130);
+  --ink: light-dark(#14171d, #f1f4f9);
+  --ink-muted: light-dark(#3b4250, #b4bfd2);
+  --ink-faint: light-dark(#525b6b, #8f9db3);
+  --rule: light-dark(#d8d2c7, #253145);
+  --rule-strong: light-dark(#b9b1a3, #374762);
+  --accent: light-dark(#1d4ed8, #6ea2ff);
+  --accent-hover: light-dark(#1e40af, #8ab5ff);
+  --accent-button: light-dark(#1d4ed8, #2563eb);
+  --accent-button-hover: light-dark(#1e40af, #1d4ed8);
+  --accent-soft: light-dark(rgba(29, 78, 216, 0.08), rgba(110, 162, 255, 0.13));
+  --accent-border: light-dark(rgba(29, 78, 216, 0.28), rgba(110, 162, 255, 0.34));
+  --status-ok: light-dark(#166534, #6ee7b7);
+  --status-ok-bg: light-dark(rgba(22, 101, 52, 0.08), rgba(110, 231, 183, 0.12));
+  --status-warn: light-dark(#92400e, #fcd34d);
+  --status-warn-bg: light-dark(rgba(146, 64, 14, 0.08), rgba(252, 211, 77, 0.12));
+  --danger: light-dark(#b91c1c, #fca5a5);
+  --danger-bg: light-dark(rgba(185, 28, 28, 0.06), rgba(252, 165, 165, 0.1));
+  --backdrop: light-dark(rgba(13, 18, 26, 0.45), rgba(4, 7, 12, 0.72));
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Shadows (subtle editorial depth, never neon glow) */
+  --shadow-card: light-dark(
+    0 1px 2px rgba(21, 24, 30, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.28)
+  );
+  --shadow-lift: light-dark(
+    0 14px 32px -12px rgba(21, 24, 30, 0.14),
+    0 18px 36px -14px rgba(0, 0, 0, 0.55)
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface);
+    color: var(--ink);
+    min-height: 100svh;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.12em 0.36em;
+    border-radius: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--rule);
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container */
+.editorial-container {
+  width: min(1200px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .editorial-container {
+    width: min(1200px, calc(100% - 4rem));
+  }
+}
+
+/* Theme toggle icon visibility driven purely by CSS + meta/media */
+.theme-icon-dark,
+.theme-label-dark {
+  display: none;
+}
+
+.theme-icon-light,
+.theme-label-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-light {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark {
+  display: inline-flex;
+}
+
+/* Subtle paper-grid background texture for hero only */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rule) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rule) 42%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 35%, transparent 100%);
+}
+
+/* Native <dialog> — modal case study rules per Modern Web Guidance */
+dialog.case-dialog {
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  color: var(--ink);
+  width: min(820px, calc(100vw - 1.5rem));
+  max-height: min(92svh, 940px);
+  margin: auto;
+  box-shadow: var(--shadow-lift);
+}
+
+dialog.case-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.case-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.case-dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-dialog[open] {
+    animation: dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  dialog.case-dialog[open]::backdrop {
+    animation: backdrop-in 200ms ease;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Logo invert in dark mode */
+.brand-mark {
+  transition: filter 200ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .brand-mark {
+    filter: invert(1);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-mark {
+  filter: invert(1);
+}
+
+/* Contact form deferred validation (:user-invalid) */
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.field-input:hover {
+  border-color: var(--ink-muted);
+}
+
+.field-error {
+  display: none;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+.field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--status-ok);
+}
+
+/* Copy button status live region (hidden via opacity only, stays in AT tree) */
+.copy-tip {
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+.copy-trigger[data-copied] + .copy-tip,
+.copy-trigger[data-failed] + .copy-tip {
+  opacity: 1;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle paper surface rules for SVG diagrams */
+.diagram-node {
+  fill: var(--surface-elevated);
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+}
+
+.diagram-node-accent {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.diagram-node-warn {
+  fill: var(--status-warn-bg);
+  stroke: var(--status-warn);
+  stroke-width: 1.2;
+}
+
+.diagram-node-ok {
+  fill: var(--status-ok-bg);
+  stroke: var(--status-ok);
+  stroke-width: 1.3;
+}
+
+.diagram-text {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.diagram-mono {
+  fill: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.diagram-accent-text {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.diagram-line {
+  stroke: var(--rule-strong);
+  stroke-width: 1.35;
+  fill: none;
+}
+
+.diagram-line-accent {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.diagram-arrow-head {
+  fill: var(--rule-strong);
+}
+
+.diagram-arrow-head-accent {
+  fill: var(--accent);
+}
+
+@media (forced-colors: active) {
+  dialog.case-dialog,
+  .editorial-card,
+  .field-input {
+    border: 1px solid CanvasText;
+  }
+}

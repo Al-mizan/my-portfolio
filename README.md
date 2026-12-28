@@ -1,47 +1,39 @@
 # Md. Al-mizan — Portfolio
 
-Personal portfolio website for **Md. Al-mizan** (CSE 51, Jahangirnagar University, Dhaka, Bangladesh), deployed on GitHub Pages.
+Personal engineering portfolio for **Md. Al-mizan** (CSE 51, Jahangirnagar University, Dhaka, Bangladesh), built as a static **Vite + React + TypeScript + Tailwind CSS v4** site and deployed to GitHub Pages via GitHub Actions.
 
 **Live site:** https://al-mizan.github.io/my-portfolio/  
 **Resume PDF:** https://al-mizan.github.io/my-portfolio/Al-mizan_resume.pdf
 
-## Overview
+## Highlights
 
-A single-page static portfolio presenting selected 2026 research and engineering work, technical stack, hackathons, competitive programming milestones, verified certifications, and a working email-draft contact form with no external backend.
+- **Editorial Technical design:** Warm paper light theme and ink-slate dark theme with a persistent manual toggle (respects OS preference by default with FOUC prevention). `Newsreader` display serif, `Inter` body, and `JetBrains Mono` metrics.
+- **Experience & Projects:** Paid client build **RodeRide** (in development) featured under Experience, plus 7 filterable projects with custom theme-aware SVG architecture diagrams and native `<dialog>` case-study modals.
+- **Verified records:** IEEE CS BDC Symposium 2026 Paper #180 metrics, SpotSync `go test -race` results, MU / KU / DUET hackathons, CP stats, and 5 linked certificates.
+- **Zero-backend contact:** One-click Copy Email button plus a `:user-invalid`-validated `mailto:` draft launcher.
 
-### Sections
-
-- **Hero & Identity:** Education timeline (`Jan 2023 – Jan 2027`, CGPA `3.65+`), focus areas, and direct resume PDF link.
-- **Selected Projects:** Cross-Lingual Skill Poisoning Benchmark (IEEE Paper #180), Medix, RodeRide, Prostuti (`Prostuti` + `backend_prostuti`), Smart_Department, Multi-Language Data Mining Execution Interface, QueueStorm Investigator, and SpotSync.
-- **Skills & Tech Stack:** Grouped overview across languages, frameworks/mobile, data/infrastructure, and AI/evaluation.
-- **Achievements, Hackathons & Certifications:** Paper #180 at IEEE CS BDC Symposium 2026, MU / KU / DUET hackathons, ICPC 2024 & CP stats, and 5 linked certificates.
-- **Contact:** Accessible form that validates inputs and opens a pre-filled `mailto:` draft to `mdalmizanakon@gmail.com`, with a clickable fallback link.
-
-## Tech Stack
-
-- Semantic HTML5
-- CSS3 (custom properties, Grid + Subgrid, light/dark `prefers-color-scheme`, Forced Colors support)
-- Minimal vanilla JavaScript (mobile navigation toggle + `mailto:` contact form handler)
-- GitHub Pages (served from `main`)
-
-## Local Preview
-
-No build step or package manager is required. Serve the repo root with any static HTTP server:
+## Local Development
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000/`.
+Build the static bundle (`dist/`):
 
-## Resume PDF
+```bash
+npm run build
+npm run preview
+```
 
-`Al-mizan_resume.pdf` lives at the repository root and is served directly by GitHub Pages at:
+## GitHub Pages Deployment
 
-`https://al-mizan.github.io/my-portfolio/Al-mizan_resume.pdf`
+`.github/workflows/deploy.yml` builds `dist/` on pushes to `main` and publishes it via `actions/deploy-pages@v4`. In repository **Settings → Pages**, set **Source** to **GitHub Actions** once when switching from legacy branch serving.
 
-To update the live resume, replace `Al-mizan_resume.pdf` at the repo root and push to `main`.
+## Updating the Resume PDF
+
+Replace `public/Al-mizan_resume.pdf` and push to `main`; Vite copies it directly to `dist/Al-mizan_resume.pdf`.
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE).
+MIT License — see [LICENSE](LICENSE).
