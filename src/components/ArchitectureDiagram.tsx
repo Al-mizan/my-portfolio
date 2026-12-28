@@ -369,8 +369,8 @@ export function ArchitectureDiagram({ id, compact = false }: Props) {
 
   return (
     <div
-      className={`w-full rounded-xl border border-[var(--rule)] bg-[var(--surface-subtle)] ${
-        compact ? "p-2 sm:p-3" : "p-2.5 sm:p-4"
+      className={`w-full rounded-lg border border-[var(--rule)]/80 bg-[var(--surface-subtle)]/70 ${
+        compact ? "p-1.5 sm:p-2" : "p-2 sm:p-3"
       }`}
     >
       {renderContent()}

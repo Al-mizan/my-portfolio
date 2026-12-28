@@ -31,18 +31,18 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-[var(--rule)] bg-[var(--surface-subtle)]/45 py-16 sm:py-22"
+      className="border-b border-[var(--rule)] bg-[var(--surface-subtle)]/40 py-12 sm:py-16"
     >
       <div className="editorial-container">
-        <div className="mb-10 flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+        <div className="mb-7 flex flex-col gap-5 sm:mb-8">
           <div className="max-w-xl">
-            <p className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
+            <p className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">
               Selected Work
             </p>
-            <h2 className="font-serif-display m-0 mt-2 text-[clamp(2rem,3.6vw,2.65rem)] font-medium tracking-tight text-[var(--ink)]">
+            <h2 className="font-serif-display m-0 mt-1.5 text-[clamp(1.55rem,2.6vw,2rem)] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--ink)]">
               Systems built around real failure modes
             </h2>
-            <p className="m-0 mt-2.5 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px]">
+            <p className="m-0 mt-1.5 text-[14.5px] leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
               Open any project for the architecture sketch, design trade-offs, and measured results.
             </p>
           </div>
@@ -50,7 +50,7 @@ export function ProjectsSection() {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="grid w-full shrink-0 grid-cols-2 gap-1.5 rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-1.5 sm:inline-flex sm:w-auto sm:flex-wrap"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[var(--rule)] sm:gap-x-6"
           >
             {CATEGORIES.map((category) => {
               const active = activeCategory === category;
@@ -60,21 +60,21 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={active}
-                  className={`relative min-h-[44px] cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-2.5 text-center text-[14.5px] font-semibold transition-colors sm:px-4.5 sm:text-[16px] ${
+                  className={`relative cursor-pointer whitespace-nowrap bg-transparent pb-2.5 pt-1 text-[13.5px] font-medium transition-colors sm:text-[14px] ${
                     active
-                      ? "text-white"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      ? "text-[var(--ink)]"
+                      : "text-[var(--ink-faint)] hover:text-[var(--ink)]"
                   }`}
                 >
+                  {category}
                   {active && (
                     <motion.span
-                      layoutId="project-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-[var(--accent-button)]"
+                      layoutId="project-filter-underline"
+                      transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                      className="absolute right-0 -bottom-px left-0 h-[2px] rounded-full bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                   )}
-                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
@@ -82,44 +82,44 @@ export function ProjectsSection() {
         </div>
 
         <AnimatePresence mode="popLayout">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5">
             {featured && (
               <motion.article
                 key={featured.id}
                 layout
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="editorial-card rounded-2xl border border-[var(--accent-border)] border-t-[3px] border-t-[var(--accent)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="editorial-card rounded-xl border border-[var(--accent-border)] border-t-2 border-t-[var(--accent)] bg-[var(--surface-elevated)] p-5 shadow-[var(--shadow-card)] sm:p-6"
               >
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.08fr_1fr] lg:items-center lg:gap-10">
-                  <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_1fr] lg:items-center lg:gap-8">
+                  <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-tech inline-flex items-center rounded-md bg-[var(--accent-soft)] px-2.5 py-1 text-[13px] font-medium text-[var(--accent)]">
+                      <span className="font-mono-tech inline-flex items-center rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--accent)]">
                         {featured.badge}
                       </span>
-                      <span className="font-mono-tech text-[13px] text-[var(--ink-faint)]">
+                      <span className="font-mono-tech text-[11.5px] text-[var(--ink-faint)]">
                         {featured.year} · {featured.visibility}
                       </span>
                     </div>
 
-                    <h3 className="font-serif-display m-0 text-[1.75rem] font-medium tracking-tight text-[var(--ink)] sm:text-[2.1rem]">
+                    <h3 className="font-serif-display m-0 text-[1.4rem] leading-snug font-medium tracking-[-0.015em] text-[var(--ink)] sm:text-[1.65rem]">
                       {featured.title}
                     </h3>
 
-                    <p className="m-0 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px]">
+                    <p className="m-0 text-[14.5px] leading-[1.6] text-[var(--ink-muted)] sm:text-[15px]">
                       {featured.summary}
                     </p>
 
                     {featured.metrics && (
-                      <dl className="m-0 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--rule)] py-4 sm:grid-cols-4">
+                      <dl className="m-0 grid grid-cols-2 gap-x-4 gap-y-2 border-y border-[var(--rule)]/80 py-3 sm:grid-cols-4">
                         {featured.metrics.map((metric) => (
                           <div key={metric.label} className="flex flex-col gap-0.5">
-                            <dt className="font-mono-tech text-xl font-semibold text-[var(--ink)]">
+                            <dt className="font-mono-tech text-[16px] font-semibold text-[var(--ink)]">
                               {metric.value}
                             </dt>
-                            <dd className="m-0 text-[13px] leading-snug text-[var(--ink-muted)]">
+                            <dd className="m-0 text-[11.5px] leading-snug text-[var(--ink-muted)]">
                               {metric.label}
                             </dd>
                           </div>
@@ -131,7 +131,7 @@ export function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(featured)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--ink)] px-4.5 py-2.5 text-[15px] font-semibold text-[var(--surface)] transition-opacity hover:opacity-90"
+                        className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-md bg-[var(--ink)] px-3.5 py-1.5 text-[13.5px] font-medium text-[var(--surface)] transition-opacity hover:opacity-90"
                       >
                         Read Case Study
                       </button>
@@ -141,10 +141,10 @@ export function ProjectsSection() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-1 text-[15px] font-semibold text-[var(--accent)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
+                          className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] font-medium text-[var(--accent)] underline decoration-[var(--accent-border)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
                         >
                           {link.label}
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ))}
                     </div>
@@ -155,43 +155,43 @@ export function ProjectsSection() {
               </motion.article>
             )}
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               {rest.map((project) => (
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="editorial-card group flex flex-col gap-4 rounded-2xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-5 shadow-[var(--shadow-card)] transition-shadow hover:border-[var(--rule-strong)] hover:shadow-[var(--shadow-lift)] sm:p-6"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="editorial-card group flex flex-col gap-3 rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-4 shadow-[var(--shadow-card)] transition-all hover:-translate-y-px hover:border-[var(--rule-strong)] hover:shadow-[var(--shadow-lift)] sm:p-5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
+                    <span className="font-mono-tech text-[11.5px] font-medium uppercase tracking-[0.06em] text-[var(--ink-faint)]">
                       {project.badge}
                     </span>
-                    <span className="font-mono-tech text-[13px] text-[var(--ink-faint)]">
+                    <span className="font-mono-tech text-[11.5px] text-[var(--ink-faint)]">
                       {project.year}
                     </span>
                   </div>
 
                   <ArchitectureDiagram id={project.diagram} compact />
 
-                  <div className="flex flex-1 flex-col gap-2">
-                    <h3 className="font-serif-display m-0 text-[1.55rem] leading-snug font-medium tracking-tight text-[var(--ink)]">
+                  <div className="flex flex-1 flex-col gap-1.5">
+                    <h3 className="font-serif-display m-0 text-[1.22rem] leading-snug font-medium tracking-[-0.015em] text-[var(--ink)] sm:text-[1.3rem]">
                       {project.title}
                     </h3>
-                    <p className="m-0 text-[15.5px] leading-relaxed text-[var(--ink-muted)]">
+                    <p className="m-0 text-[13.5px] leading-[1.6] text-[var(--ink-muted)] sm:text-[14px]">
                       {project.summary}
                     </p>
                   </div>
 
                   {project.metrics && project.metrics.length > 0 && (
-                    <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--rule)] pt-3.5">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[var(--rule)]/80 pt-2.5">
                       {project.metrics.map((metric) => (
                         <span
                           key={metric.label}
-                          className="font-mono-tech text-[13px] text-[var(--ink-muted)]"
+                          className="font-mono-tech text-[11.5px] text-[var(--ink-muted)]"
                         >
                           <strong className="font-semibold text-[var(--ink)]">
                             {metric.value}
@@ -202,11 +202,11 @@ export function ProjectsSection() {
                     </div>
                   )}
 
-                  <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-4">
+                  <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)]/80 pt-3">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="cursor-pointer rounded-md border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      className="cursor-pointer rounded-md border border-[var(--rule-strong)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     >
                       Case Study
                     </button>
@@ -219,15 +219,15 @@ export function ProjectsSection() {
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] no-underline hover:underline hover:underline-offset-4"
+                            className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent)] no-underline hover:underline hover:underline-offset-4"
                           >
                             {link.label.replace("Repository", "Repo")}
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         ))
                       ) : (
-                        <span className="font-mono-tech inline-flex items-center gap-1.5 text-[13px] text-[var(--ink-faint)]">
-                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="font-mono-tech inline-flex items-center gap-1 text-[11.5px] text-[var(--ink-faint)]">
+                          <Lock className="h-3 w-3" aria-hidden="true" />
                           Private
                         </span>
                       )}

@@ -75,14 +75,14 @@ export function CaseStudyDialog({ project, onClose }: Props) {
     >
       {project && (
         <>
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[var(--rule)] bg-[var(--surface-elevated)] px-6 py-4 sm:px-7">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[var(--rule)] bg-[var(--surface-elevated)] px-5 py-3.5 sm:px-6">
             <div className="min-w-0">
-              <p className="font-mono-tech m-0 text-[13px] font-medium text-[var(--accent)]">
+              <p className="font-mono-tech m-0 text-[11.5px] font-medium text-[var(--accent)]">
                 {project.badge} · {project.year}
               </p>
               <h1
                 id="case-study-title"
-                className="font-serif-display m-0 mt-1 text-[1.65rem] font-medium tracking-tight text-[var(--ink)] sm:text-[2rem]"
+                className="font-serif-display m-0 mt-0.5 text-[1.35rem] font-medium tracking-[-0.015em] text-[var(--ink)] sm:text-[1.55rem]"
               >
                 {project.title}
               </h1>
@@ -92,23 +92,23 @@ export function CaseStudyDialog({ project, onClose }: Props) {
               onClick={() => dialogRef.current?.close()}
               aria-label="Close case study"
               autoFocus
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:bg-[var(--surface-subtle)]"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:bg-[var(--surface-subtle)]"
             >
-              <X className="h-[18px] w-[18px]" aria-hidden="true" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-6 overflow-y-auto px-6 py-6 sm:px-7">
+          <div className="flex flex-col gap-4.5 overflow-y-auto px-5 py-5 sm:px-6">
             <ArchitectureDiagram id={project.diagram} />
 
             {project.metrics && project.metrics.length > 0 && (
-              <dl className="m-0 grid grid-cols-2 gap-4 rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-4 sm:grid-cols-4">
+              <dl className="m-0 grid grid-cols-2 gap-3 rounded-lg border border-[var(--rule)] bg-[var(--surface)] p-3.5 sm:grid-cols-4">
                 {project.metrics.map((metric) => (
                   <div key={metric.label} className="flex flex-col gap-0.5">
-                    <dt className="font-mono-tech text-xl font-semibold text-[var(--ink)]">
+                    <dt className="font-mono-tech text-[16px] font-semibold text-[var(--ink)]">
                       {metric.value}
                     </dt>
-                    <dd className="m-0 text-[13px] leading-snug text-[var(--ink-muted)]">
+                    <dd className="m-0 text-[11.5px] leading-snug text-[var(--ink-muted)]">
                       {metric.label}
                     </dd>
                   </div>
@@ -116,35 +116,35 @@ export function CaseStudyDialog({ project, onClose }: Props) {
               </dl>
             )}
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <h2 className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
                   The Problem
                 </h2>
-                <p className="m-0 text-[15.5px] leading-relaxed text-[var(--ink-muted)]">
+                <p className="m-0 text-[14px] leading-[1.6] text-[var(--ink-muted)]">
                   {project.problem}
                 </p>
               </div>
-              <div className="flex flex-col gap-1.5">
-                <h2 className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
                   System Design
                 </h2>
-                <p className="m-0 text-[15.5px] leading-relaxed text-[var(--ink-muted)]">
+                <p className="m-0 text-[14px] leading-[1.6] text-[var(--ink-muted)]">
                   {project.approach}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <h2 className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[var(--ink-faint)]">
                 Key Implementation Details
               </h2>
-              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15.5px] leading-relaxed text-[var(--ink)]">
+              <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[14px] leading-[1.58] text-[var(--ink)]">
                 {project.highlights.map((item) => (
-                  <li key={item} className="relative pl-5">
+                  <li key={item} className="relative pl-4">
                     <span
                       aria-hidden="true"
-                      className="absolute top-[0.65rem] left-0 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                      className="absolute top-[0.58rem] left-0 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
                     />
                     {item}
                   </li>
@@ -152,17 +152,17 @@ export function CaseStudyDialog({ project, onClose }: Props) {
               </ul>
             </div>
 
-            <div className="border-t border-[var(--rule)] pt-4">
-              <p className="font-mono-tech m-0 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
+            <div className="border-t border-[var(--rule)]/80 pt-3">
+              <p className="font-mono-tech m-0 text-[12px] leading-relaxed text-[var(--ink-muted)]">
                 {project.stack.join(" · ")}
               </p>
               {project.note && (
-                <p className="m-0 mt-2 text-[13.5px] text-[var(--ink-faint)]">{project.note}</p>
+                <p className="m-0 mt-1.5 text-[12px] text-[var(--ink-faint)]">{project.note}</p>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-4">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)]/80 pt-3.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {project.links.length > 0 ? (
                   project.links.map((link) => (
                     <a
@@ -170,15 +170,15 @@ export function CaseStudyDialog({ project, onClose }: Props) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--accent-button)] px-4 py-2 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-[var(--accent-button-hover)]"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--accent-button)] px-3.5 py-1.5 text-[13.5px] font-medium text-white no-underline transition-colors hover:bg-[var(--accent-button-hover)]"
                     >
                       {link.label}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ))
                 ) : (
-                  <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3.5 py-2 text-[13px] text-[var(--ink-muted)]">
-                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-[var(--rule)] bg-[var(--surface)] px-3 py-1.5 text-[12px] text-[var(--ink-muted)]">
+                    <Lock className="h-3 w-3" aria-hidden="true" />
                     Private hackathon repository
                   </span>
                 )}
@@ -187,7 +187,7 @@ export function CaseStudyDialog({ project, onClose }: Props) {
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-lg border border-[var(--rule-strong)] bg-transparent px-4 py-2 text-[15px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)]"
+                className="inline-flex min-h-[36px] cursor-pointer items-center rounded-lg border border-[var(--rule-strong)] bg-transparent px-3.5 py-1.5 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)]"
               >
                 Close
               </button>

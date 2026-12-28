@@ -194,33 +194,33 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-22">
+    <section id="contact" className="py-12 sm:py-16">
       <div className="editorial-container">
-        <div className="mb-10 max-w-xl">
-          <p className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--accent)]">
+        <div className="mb-7 max-w-xl sm:mb-8">
+          <p className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.14em] text-[var(--accent)]">
             Contact
           </p>
-          <h2 className="font-serif-display m-0 mt-2 text-[clamp(2rem,3.6vw,2.65rem)] font-medium tracking-tight text-[var(--ink)]">
+          <h2 className="font-serif-display m-0 mt-1.5 text-[clamp(1.55rem,2.6vw,2rem)] leading-[1.15] font-medium tracking-[-0.02em] text-[var(--ink)]">
             Start a conversation
           </h2>
-          <p className="m-0 mt-2.5 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px]">
+          <p className="m-0 mt-1.5 text-[14.5px] leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
             Open to AI evaluation, backend/distributed systems, and full-stack or mobile roles.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
-          <div className="flex flex-col gap-6 rounded-2xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-start gap-3">
-                <Mail className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-8">
+          <div className="flex flex-col gap-5 rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-5 shadow-[var(--shadow-card)] sm:p-6">
+            <div className="flex flex-col gap-3.5">
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <span className="font-mono-tech block text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
+                  <span className="font-mono-tech block text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
                     Direct Email
                   </span>
-                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2">
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="break-all text-[15.5px] font-semibold text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+                      className="break-all text-[14px] font-semibold text-[var(--ink)] no-underline hover:text-[var(--accent)]"
                     >
                       {SITE.email}
                     </a>
@@ -230,54 +230,54 @@ export function ContactSection() {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy email address"
-                        className="copy-trigger inline-flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded-md border border-[var(--rule)] bg-[var(--surface)] px-2 py-1 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+                        className="copy-trigger inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center justify-center rounded-md border border-[var(--rule)] bg-[var(--surface)] px-1.5 py-1 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
                       >
                         {copiedState === "copied" ? (
-                          <Check className="h-4 w-4 text-[var(--status-ok)]" aria-hidden="true" />
+                          <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
                         ) : (
-                          <Copy className="h-4 w-4" aria-hidden="true" />
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
                       </button>
                       <span
                         ref={copyTipRef}
                         role="status"
-                        className="copy-tip font-mono-tech ml-2 text-[13px] text-[var(--ink-muted)]"
+                        className="copy-tip font-mono-tech ml-2 text-[11.5px] text-[var(--ink-muted)]"
                       />
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <div>
-                  <span className="font-mono-tech block text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
+                  <span className="font-mono-tech block text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
                     Location
                   </span>
-                  <p className="m-0 mt-0.5 text-[15.5px] font-medium text-[var(--ink)]">
+                  <p className="m-0 mt-0.5 text-[14px] font-medium text-[var(--ink)]">
                     {SITE.location}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Calendar className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <div className="flex items-start gap-2.5">
+                <Calendar className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <div>
-                  <span className="font-mono-tech block text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
+                  <span className="font-mono-tech block text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
                     Availability
                   </span>
-                  <p className="m-0 mt-0.5 text-[15.5px] font-medium text-[var(--ink)]">
+                  <p className="m-0 mt-0.5 text-[14px] font-medium text-[var(--ink)]">
                     {SITE.status}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-[var(--rule)] pt-5">
-              <p className="font-mono-tech m-0 text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
+            <div className="border-t border-[var(--rule)]/80 pt-4">
+              <p className="font-mono-tech m-0 text-[11.5px] font-medium uppercase tracking-[0.08em] text-[var(--ink-faint)]">
                 Where I contribute best
               </p>
-              <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-[15.5px] text-[var(--ink-muted)]">
+              <ul className="m-0 mt-2.5 flex list-none flex-col gap-1.5 p-0 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
                 <li>English/Bangla RAG, LLM evaluation, and safety harnesses</li>
                 <li>Concurrent Go and TypeScript APIs with PostgreSQL &amp; Redis</li>
                 <li>Flutter, Kotlin Multiplatform, and Next.js applications</li>
@@ -288,9 +288,9 @@ export function ContactSection() {
               href={SITE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-lg border border-[var(--rule-strong)] bg-[var(--surface)] px-4 py-2.5 text-[15px] font-semibold text-[var(--ink)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex min-h-[36px] w-fit items-center gap-1.5 rounded-lg border border-[var(--rule-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--ink)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <FileText className="h-4 w-4" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               Download Resume PDF
             </a>
           </div>
@@ -298,12 +298,12 @@ export function ContactSection() {
           <form
             ref={formRef}
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 rounded-2xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+            className="flex flex-col gap-3.5 rounded-xl border border-[var(--rule)] bg-[var(--surface-elevated)] p-5 shadow-[var(--shadow-card)] sm:p-6"
             aria-label="Send an email draft"
           >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-name" className="text-sm font-semibold text-[var(--ink)]">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="c-name" className="text-[13px] font-medium text-[var(--ink)]">
                   Your Name <span aria-hidden="true">*</span>
                 </label>
                 <input
@@ -321,8 +321,8 @@ export function ContactSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-email" className="text-sm font-semibold text-[var(--ink)]">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="c-email" className="text-[13px] font-medium text-[var(--ink)]">
                   Email <span aria-hidden="true">*</span>
                 </label>
                 <input
@@ -343,8 +343,8 @@ export function ContactSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-company" className="text-sm font-semibold text-[var(--ink)]">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="c-company" className="text-[13px] font-medium text-[var(--ink)]">
                   Team / Company
                 </label>
                 <input
@@ -357,8 +357,8 @@ export function ContactSection() {
                 />
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="c-focus" className="text-sm font-semibold text-[var(--ink)]">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="c-focus" className="text-[13px] font-medium text-[var(--ink)]">
                   Focus Area <span aria-hidden="true">*</span>
                 </label>
                 <select
@@ -384,14 +384,14 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="c-message" className="text-sm font-semibold text-[var(--ink)]">
+            <div className="flex flex-col gap-1">
+              <label htmlFor="c-message" className="text-[13px] font-medium text-[var(--ink)]">
                 Message <span aria-hidden="true">*</span>
               </label>
               <textarea
                 id="c-message"
                 name="message"
-                rows={4}
+                rows={3}
                 required
                 placeholder="Share the role, timeline, or problem you are working on."
                 data-error="c-message-error"
@@ -405,11 +405,11 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-lg bg-[var(--accent-button)] px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--accent-button-hover)]"
+                className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-lg bg-[var(--accent-button)] px-4 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--accent-button-hover)]"
               >
                 Open Email Draft
               </button>
-              <span className="font-mono-tech text-[13px] text-[var(--ink-faint)]">
+              <span className="font-mono-tech text-[11.5px] text-[var(--ink-faint)]">
                 Opens your local mail app · no server storage
               </span>
             </div>
@@ -417,7 +417,7 @@ export function ContactSection() {
             {draftLink && (
               <p
                 role="status"
-                className="m-0 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-[15px] text-[var(--ink)]"
+                className="m-0 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-[13.5px] text-[var(--ink)]"
               >
                 Draft ready. If your email app did not open,{" "}
                 <a
